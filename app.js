@@ -29,7 +29,7 @@ const make = (tag, className, value) => {
   return node;
 };
 
-const objectiveText = (item) => item.objectives.map((key) => `${OBJECTIVES[key].code} ${OBJECTIVES[key].text}`).join("; ");
+const objectiveText = (item) => item.objectives.map((key) => OBJECTIVES[key].text).join("; ");
 
 function renderCards() {
   const cards = byId("lesson-cards");
@@ -39,9 +39,8 @@ function renderCards() {
     card.href = `#${item.id}`;
     const icon = make("span", "card-icon", item.icon);
     icon.setAttribute("aria-hidden", "true");
-    const codes = make("span", "card-code", item.objectives.map((key) => OBJECTIVES[key].code).join(" · "));
     const theme = make("span", "card-theme", `${item.theme.kind}: ${item.theme.title}`);
-    card.append(icon, make("strong", "", item.title), make("span", "card-caption", item.caption), theme, codes);
+    card.append(icon, make("strong", "", item.title), make("span", "card-caption", item.caption), theme);
     if (completed.has(item.id)) card.append(make("span", "done", "✓ Орындалды"));
     cards.append(card);
   }
