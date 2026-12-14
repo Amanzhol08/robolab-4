@@ -40,7 +40,8 @@ function renderCards() {
     const icon = make("span", "card-icon", item.icon);
     icon.setAttribute("aria-hidden", "true");
     const codes = make("span", "card-code", item.objectives.map((key) => OBJECTIVES[key].code).join(" · "));
-    card.append(icon, make("strong", "", item.title), make("span", "card-caption", item.caption), codes);
+    const theme = make("span", "card-theme", `${item.theme.kind}: ${item.theme.title}`);
+    card.append(icon, make("strong", "", item.title), make("span", "card-caption", item.caption), theme, codes);
     if (completed.has(item.id)) card.append(make("span", "done", "✓ Орындалды"));
     cards.append(card);
   }
@@ -267,6 +268,7 @@ function showLesson(item) {
   byId("lesson-title").textContent = item.title;
   byId("lesson-objective").textContent = `Оқу мақсаты: ${objectiveText(item)}`;
   byId("lesson-intro").textContent = item.intro;
+  byId("lesson-theme").replaceChildren(make("b", "", `${item.theme.kind} · ${item.theme.title}. `), document.createTextNode(item.theme.story));
   byId("hint-text").textContent = item.hint;
   document.querySelector(".hint").open = false;
   picker.value = item.id;
@@ -291,15 +293,26 @@ function showLesson(item) {
 function route() {
   const page = location.hash.slice(1);
   const item = lessons.find((candidate) => candidate.id === page);
-  const inLessons = item || page === "lessons";
-  byId(inLessons ? "lessons-link" : "home-link").setAttribute("aria-current", "page");
-  byId(inLessons ? "home-link" : "lessons-link").removeAttribute("aria-current");
+  const assess = ASSESS_PAGES.includes(page);
+  const group = item || page === "lessons" ? "lessons" : assess ? page.replace(/-(pre|post)$/, "") : "home";
+  for (const link of document.querySelectorAll("nav a[data-group]")) {
+    if (link.dataset.group === group) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  byId("assess").hidden = !assess;
   if (item) {
     showLesson(item);
     return;
   }
   cancelRun();
   studio.hidden = true;
+  if (assess) {
+    byId("home").hidden = true;
+    byId("lessons").hidden = true;
+    showAssessPage(page);
+    window.scrollTo(0, 0);
+    return;
+  }
   byId("home").hidden = false;
   byId("lessons").hidden = false;
   if (page === "lessons") byId("lessons").scrollIntoView();
@@ -325,7 +338,11 @@ function prepare() {
 }
 
 function markCompleted() {
-  if (lesson.assessment) state.message = `${state.message} ${grade(lesson, blockCount(), state.steps).text}`;
+  if (lesson.assessment) {
+    const result = grade(lesson, blockCount(), state.steps);
+    state.message = `${state.message} ${result.text}`;
+    saveAssessmentGrade({ stars: result.stars, blocks: blockCount() });
+  }
   if (lesson.variants.length > 1) state.message = `${state.message} Алгоритм ${lesson.variants.length} картаның бәрінде дұрыс жұмыс істеді!`;
   if (!completed.has(lesson.id)) {
     completed.add(lesson.id);
