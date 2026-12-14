@@ -44,10 +44,20 @@ button:disabled{cursor:default;opacity:.52}
 .cell{display:grid;place-items:center;position:relative;aspect-ratio:1;min-width:0;color:#254235;background:#d8eadf;border-radius:5px;font-weight:850;font-size:clamp(.82rem,2.4vw,1.64rem);line-height:1}.cell.wall{background:repeating-linear-gradient(135deg,#577269,#577269 4px,#607d72 4px,#607d72 8px)}.cell.goal{background:#f4dc77;color:#4c3700}.cell.green{background:#a8db90}.cell.red{background:#ffbbbb;color:#632321}.cell.light{background:#f8dfa0}.cell.visited{box-shadow:inset 0 0 0 2px #70ae85}.pin{color:#633b7a;font-size:1.15em}.cell .bot{position:absolute;width:70%;height:70%;z-index:1;transform:rotate(calc(var(--direction) * 90deg));transition:transform .15s}.cell .bot::before{right:-12%}.cell .bot-face{height:54%}
 .legend{display:flex;flex-wrap:wrap;gap:5px 15px;margin-top:10px;color:var(--muted);font-size:.9rem}.legend span:first-child{font-weight:750}.status{min-height:51px;background:#eef5f0;border-radius:8px;padding:10px 12px;margin:12px 0 0;color:#264b38;font-weight:650}.status.error{background:#fff0ed;color:#8a3325}.status.success{background:#e5f7ce;color:#245523}
 .commands,.toolbar{display:flex;gap:7px;flex-wrap:wrap}.commands{margin-bottom:17px}.command{border:1px solid #c4dbcb;background:#ecf7ef;color:#163a2b}.command:hover{background:#dbefdf}.command span{margin-right:5px}
-.workspace-label{margin-bottom:7px}.block-area{height:clamp(220px,30vw,330px);border:1px solid #cee0d5;border-radius:10px;overflow:hidden;position:relative}.block-area #workspace{width:100%;height:100%}.blocklySvg{background:#f4f9f6}.toolbar{margin-top:12px}
+.workspace-label{margin-bottom:7px}.block-area{height:clamp(360px,42vw,480px);border:1px solid #cee0d5;border-radius:10px;overflow:hidden;position:relative}.block-area #workspace{width:100%;height:100%}.blocklySvg{background:#f4f9f6}.toolbar{margin-top:12px}
 .hint{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.hint summary{cursor:pointer;font-weight:750}.hint p{margin:8px 0 0}
 .footer{border-top:1px solid var(--line);padding:16px 0 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}.credits{padding:36px 0 50px}.credits a{text-underline-offset:3px}
 @media(max-width:850px){.studio-grid{grid-template-columns:1fr}.hero{min-height:360px}.hero-copy{padding:35px}.shell{width:min(1216px,calc(100% - 36px))}.field-panel .field{max-width:480px}}
 @media(max-width:580px){.shell{width:calc(100% - 28px)}.grade{display:none}.header-inner{min-height:62px}nav a{font-size:.95rem}.hero{margin-top:16px;grid-template-columns:1fr}.hero-copy{padding:26px 25px 4px}.hero h1{font-size:clamp(3.1rem,15vw,4.4rem)}.hero-figure{min-height:220px}.hero-board{width:64%;max-width:248px}.lesson-list{padding-top:29px}.section-heading{gap:10px}.section-heading>p{font-size:.9rem}.lesson-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lesson-card{min-height:145px;padding:11px}.lesson-card strong{font-size:.97rem}.card-caption{font-size:.88rem}.studio-heading{display:block}.lesson-select{margin-top:12px}.lesson-select select{max-width:275px}.studio-grid{gap:11px}}
 @media(max-width:325px){.lesson-cards{grid-template-columns:1fr}.brand{font-size:1.05rem}nav{gap:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+.section-note{margin:10px 0 0;color:var(--muted);font-size:.95rem}.section-note b{color:var(--ink)}
+.card-code{font-size:.8rem;font-weight:700;color:#38634e;background:#eef6e6;border-radius:6px;padding:1px 7px;margin-top:6px}
+.objective{display:inline-block;background:#e9f6d6;color:#2b5a2b!important;font-weight:700;border-radius:8px;padding:5px 11px;margin:0 0 10px!important}
+.workspace-tip{margin:0 0 8px;color:var(--muted);font-size:.88rem}
+.sensors{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sensors span{background:#f3ecfa;color:#4d2a66;border-radius:7px;padding:3px 9px;font-size:.88rem;font-weight:700}
+#variant{font-weight:700;color:#38634e;margin-right:6px}
+.cell.black{background:#22302b}.cell.outside{background:#9fb8aa}.cell.box{background:#c99a62;color:#5a3a12}
+.cell.black.visited{box-shadow:inset 0 0 0 2px #cff470}
+.status.pass{background:#e5f7ce;color:#245523}

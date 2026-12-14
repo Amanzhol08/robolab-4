@@ -26,39 +26,39 @@
       <div class="hero-copy">
         <p class="eyebrow">РОБОТОТЕХНИКА</p>
         <h1>Роботқа<br>жол көрсет<span>.</span></h1>
-        <p>Командаларды ретімен орналастыр. Роботты іске қос. Әр тапсырмада өз алгоритміңді сынап көр.</p>
-        <a class="button primary" href="#maze">Лабиринтті бастау</a>
+        <p>Цикл мен шарт блоктарынан алгоритм құрастыр. Түс және ультрадыбыс датчиктерін қолданып, роботты басқар.</p>
+        <a class="button primary" href="#color-03">Бастау</a>
       </div>
       <div class="hero-figure" aria-hidden="true">
         <div class="hero-board">
           <div class="hero-course"><i></i><i></i><i></i><i></i><i></i></div>
           <span class="hero-star">★</span>
           <div class="hero-robot"><div class="bot"><span class="bot-face"></span></div></div>
-          <span class="hero-chip chip-first">Алға</span><span class="hero-chip chip-second">Бұрыл</span>
+          <span class="hero-chip chip-first">Қайтала</span><span class="hero-chip chip-second">Егер</span>
         </div>
       </div>
     </section>
     <section id="lessons" class="lesson-list" aria-labelledby="list-title">
-      <div class="section-heading"><div><p class="eyebrow">ПРАКТИКАЛЫҚ ЖҰМЫС</p><h2 id="list-title">Сабақтар</h2></div><p id="progress">0 / 5 орындалды</p></div>
+      <div class="section-heading"><div><p class="eyebrow">ПРАКТИКАЛЫҚ ЖҰМЫС</p><h2 id="list-title">Сабақтар</h2><p class="section-note"><b>2-бөлім. Робототехника. Лабиринт және кегль-ринг</b><br>Ортақ тақырыптар: «Мәдени мұра», «Мамандықтар әлемі»</p></div><p id="progress">0 / 8 орындалды</p></div>
       <div class="lesson-cards" id="lesson-cards"></div>
     </section>
     <section id="studio" hidden aria-labelledby="lesson-title">
       <a href="#lessons" class="back">Сабақтарға оралу</a>
       <div class="section-heading studio-heading">
-        <div><p class="eyebrow" id="lesson-topic"></p><h1 id="lesson-title" tabindex="-1"></h1><p id="lesson-intro"></p></div>
+        <div><p class="eyebrow" id="lesson-topic"></p><h1 id="lesson-title" tabindex="-1"></h1><p id="lesson-objective" class="objective"></p><p id="lesson-intro"></p></div>
         <div class="lesson-select"><label for="lesson-picker">Сабақты таңда</label><select id="lesson-picker"></select></div>
       </div>
       <div class="studio-grid">
         <section class="panel field-panel" aria-labelledby="field-title">
-          <div class="panel-head"><h2 id="field-title">Робот алаңы</h2><span id="step-count">0 қадам</span></div>
+          <div class="panel-head"><h2 id="field-title">Робот алаңы</h2><span><span id="variant"></span> <span id="step-count">0 қадам</span></span></div>
           <div id="board" class="field" role="img" aria-label="Робот алаңы"></div>
+          <div id="sensors" class="sensors" aria-live="polite"></div>
           <div id="legend" class="legend"></div>
           <p id="status" class="status" aria-live="polite"></p>
         </section>
         <section class="panel program-panel" aria-labelledby="program-title">
-          <div class="panel-head"><h2 id="program-title">Командалар</h2></div>
-          <div id="commands" class="commands"></div>
-          <div class="workspace-label"><strong>Менің алгоритмім</strong><span id="block-count">0 команда</span></div>
+          <div class="panel-head"><h2 id="program-title">Менің алгоритмім</h2><span id="block-count">0 блок</span></div>
+          <p class="workspace-tip">Блоктарды сол жақтағы тізімнен сүйреп әкеліп, бір-біріне жалға. Шарт блоктары (алтыбұрыш) «Егер» мен «қайтала» ұяларына салынады.</p>
           <div class="block-area"><div id="workspace" aria-label="Командаларды орналастыру алаңы"></div></div>
           <div class="toolbar">
             <button class="button primary" id="run" type="button">Іске қосу</button>
